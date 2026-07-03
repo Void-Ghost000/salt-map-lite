@@ -1,0 +1,594 @@
+{
+  "schema_version": "salt-map-lite-tree-v0.1a",
+  "version": "0.1.1",
+  "generated_at": "2026-07-03T09:15:44",
+  "input_file": "sample_data\\bad_science_data.csv",
+  "encoding": "utf-8-sig",
+  "delimiter": ",",
+  "row_count": 10,
+  "column_count": 5,
+  "finding_count": 9,
+  "group_count": 6,
+  "evidence_tier": "suspect_localization_only",
+  "groups": [
+    {
+      "group_id": "G001",
+      "group_type": "numeric_integrity",
+      "title": "Numeric integrity risk in `density_g_cm3`",
+      "severity": "high",
+      "impact_level": "high",
+      "affected_columns": [
+        "density_g_cm3"
+      ],
+      "affected_rows": [
+        5
+      ],
+      "child_finding_ids": [
+        "F0001",
+        "F0005"
+      ],
+      "child_count": 2,
+      "downstream_risk": [
+        "aggregation_distortion",
+        "business_or_scientific_metric_drift",
+        "model_feature_pollution"
+      ],
+      "human_summary": "`density_g_cm3` contains numeric values that may distort aggregation, reports, model features, or downstream metrics.",
+      "machine_action_hint": "review_numeric_outliers_units_and_domain_constraints",
+      "children": [
+        {
+          "finding_id": "F0001",
+          "state_id": "R5C::density_g_cm3",
+          "row_number": 5,
+          "related_rows": [
+            5
+          ],
+          "column": "density_g_cm3",
+          "raw_value": "-2.71",
+          "normalized_value": null,
+          "rule_id": "DOMAIN_NEGATIVE_DENSITY",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "aggregation_distortion",
+            "model_feature_pollution",
+            "business_or_scientific_metric_drift"
+          ],
+          "why": "Density-like column contains a negative value.",
+          "possible_cause": "Sign error, pasted wrong field, unit mismatch, or invalid experimental record.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        },
+        {
+          "finding_id": "F0005",
+          "state_id": "R5C::density_g_cm3",
+          "row_number": 5,
+          "related_rows": [
+            5
+          ],
+          "column": "density_g_cm3",
+          "raw_value": "-2.71",
+          "normalized_value": null,
+          "rule_id": "NUMERIC_OUTLIER",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "aggregation_distortion",
+            "model_feature_pollution",
+            "business_or_scientific_metric_drift"
+          ],
+          "why": "value is far from column median 2.7 using MAD threshold",
+          "possible_cause": "Extra zero, unit mismatch, wrong paste, wrong row alignment, or true rare event requiring review.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        }
+      ]
+    },
+    {
+      "group_id": "G002",
+      "group_type": "numeric_integrity",
+      "title": "Numeric integrity risk in `temperature_C`",
+      "severity": "high",
+      "impact_level": "high",
+      "affected_columns": [
+        "temperature_C"
+      ],
+      "affected_rows": [
+        7
+      ],
+      "child_finding_ids": [
+        "F0002",
+        "F0007"
+      ],
+      "child_count": 2,
+      "downstream_risk": [
+        "aggregation_distortion",
+        "business_or_scientific_metric_drift",
+        "model_feature_pollution"
+      ],
+      "human_summary": "`temperature_C` contains numeric values that may distort aggregation, reports, model features, or downstream metrics.",
+      "machine_action_hint": "review_numeric_outliers_units_and_domain_constraints",
+      "children": [
+        {
+          "finding_id": "F0002",
+          "state_id": "R7C::temperature_C",
+          "row_number": 7,
+          "related_rows": [
+            7
+          ],
+          "column": "temperature_C",
+          "raw_value": "99999",
+          "normalized_value": null,
+          "rule_id": "DOMAIN_TEMPERATURE_RANGE",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "aggregation_distortion",
+            "model_feature_pollution",
+            "business_or_scientific_metric_drift"
+          ],
+          "why": "Temperature-like value is outside a broad physical plausibility range.",
+          "possible_cause": "Unit mismatch, extra digits, copied wrong column, or sensor/export error.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G002"
+        },
+        {
+          "finding_id": "F0007",
+          "state_id": "R7C::temperature_C",
+          "row_number": 7,
+          "related_rows": [
+            7
+          ],
+          "column": "temperature_C",
+          "raw_value": "99999",
+          "normalized_value": null,
+          "rule_id": "NUMERIC_OUTLIER",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "aggregation_distortion",
+            "model_feature_pollution",
+            "business_or_scientific_metric_drift"
+          ],
+          "why": "value/median ratio is approximately 3999.96",
+          "possible_cause": "Extra zero, unit mismatch, wrong paste, wrong row alignment, or true rare event requiring review.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G002"
+        }
+      ]
+    },
+    {
+      "group_id": "G003",
+      "group_type": "numeric_integrity",
+      "title": "Numeric integrity risk in `tensile_strength_MPa`",
+      "severity": "high",
+      "impact_level": "high",
+      "affected_columns": [
+        "tensile_strength_MPa"
+      ],
+      "affected_rows": [
+        6
+      ],
+      "child_finding_ids": [
+        "F0004",
+        "F0006"
+      ],
+      "child_count": 2,
+      "downstream_risk": [
+        "aggregation_distortion",
+        "business_or_scientific_metric_drift",
+        "model_feature_pollution"
+      ],
+      "human_summary": "`tensile_strength_MPa` contains numeric values that may distort aggregation, reports, model features, or downstream metrics.",
+      "machine_action_hint": "review_numeric_outliers_units_and_domain_constraints",
+      "children": [
+        {
+          "finding_id": "F0004",
+          "state_id": "R6C::tensile_strength_MPa",
+          "row_number": 6,
+          "related_rows": [
+            6
+          ],
+          "column": "tensile_strength_MPa",
+          "raw_value": "52600",
+          "normalized_value": null,
+          "rule_id": "MAGNITUDE_ANOMALY",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "aggregation_distortion",
+            "model_feature_pollution",
+            "business_or_scientific_metric_drift"
+          ],
+          "why": "Value is near a power-of-ten jump relative to median 522; ratio approximately 100.766.",
+          "possible_cause": "Possible extra zero, missing zero, unit mismatch, decimal shift, or scale conversion error.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G003"
+        },
+        {
+          "finding_id": "F0006",
+          "state_id": "R6C::tensile_strength_MPa",
+          "row_number": 6,
+          "related_rows": [
+            6
+          ],
+          "column": "tensile_strength_MPa",
+          "raw_value": "52600",
+          "normalized_value": null,
+          "rule_id": "NUMERIC_OUTLIER",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "aggregation_distortion",
+            "model_feature_pollution",
+            "business_or_scientific_metric_drift"
+          ],
+          "why": "value is far from column median 522 using MAD threshold; value/median ratio is approximately 100.766",
+          "possible_cause": "Extra zero, unit mismatch, wrong paste, wrong row alignment, or true rare event requiring review.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G003"
+        }
+      ]
+    },
+    {
+      "group_id": "G004",
+      "group_type": "missing_or_error_state",
+      "title": "Missing or error-state risk in `tensile_strength_MPa`",
+      "severity": "high",
+      "impact_level": "high",
+      "affected_columns": [
+        "tensile_strength_MPa"
+      ],
+      "affected_rows": [
+        8
+      ],
+      "child_finding_ids": [
+        "F0003"
+      ],
+      "child_count": 1,
+      "downstream_risk": [
+        "incomplete_record",
+        "pipeline_failure",
+        "silent_row_drop_or_formula_failure"
+      ],
+      "human_summary": "`tensile_strength_MPa` contains missing values or explicit spreadsheet error states that may break downstream processing.",
+      "machine_action_hint": "resolve_missing_values_and_spreadsheet_errors_before_ingestion",
+      "children": [
+        {
+          "finding_id": "F0003",
+          "state_id": "R8C::tensile_strength_MPa",
+          "row_number": 8,
+          "related_rows": [
+            8
+          ],
+          "column": "tensile_strength_MPa",
+          "raw_value": "#VALUE!",
+          "normalized_value": null,
+          "rule_id": "EXCEL_ERROR_VALUE",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "incomplete_record",
+            "pipeline_failure",
+            "silent_row_drop_or_formula_failure"
+          ],
+          "why": "Cell contains an Excel-style error value.",
+          "possible_cause": "Broken formula, lookup failure, range mismatch, invalid operation, or upstream dirty value.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G004"
+        }
+      ]
+    },
+    {
+      "group_id": "G005",
+      "group_type": "numeric_integrity",
+      "title": "Numeric integrity risk in `composition_total_pct`",
+      "severity": "medium",
+      "impact_level": "medium",
+      "affected_columns": [
+        "composition_total_pct"
+      ],
+      "affected_rows": [
+        9
+      ],
+      "child_finding_ids": [
+        "F0008"
+      ],
+      "child_count": 1,
+      "downstream_risk": [
+        "aggregation_distortion",
+        "business_or_scientific_metric_drift",
+        "model_feature_pollution"
+      ],
+      "human_summary": "`composition_total_pct` contains numeric values that may distort aggregation, reports, model features, or downstream metrics.",
+      "machine_action_hint": "review_numeric_outliers_units_and_domain_constraints",
+      "children": [
+        {
+          "finding_id": "F0008",
+          "state_id": "R9C::composition_total_pct",
+          "row_number": 9,
+          "related_rows": [
+            9
+          ],
+          "column": "composition_total_pct",
+          "raw_value": "104.5",
+          "normalized_value": null,
+          "rule_id": "DOMAIN_PERCENT_RANGE",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "aggregation_distortion",
+            "model_feature_pollution",
+            "business_or_scientific_metric_drift"
+          ],
+          "why": "Percentage-like column is outside 0-100 range.",
+          "possible_cause": "Composition total mismatch, unit mismatch, or percentage/fraction confusion.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G005"
+        }
+      ]
+    },
+    {
+      "group_id": "G006",
+      "group_type": "missing_or_error_state",
+      "title": "Missing or error-state risk in `composition_total_pct`",
+      "severity": "low",
+      "impact_level": "low",
+      "affected_columns": [
+        "composition_total_pct"
+      ],
+      "affected_rows": [
+        10
+      ],
+      "child_finding_ids": [
+        "F0009"
+      ],
+      "child_count": 1,
+      "downstream_risk": [
+        "incomplete_record",
+        "pipeline_failure",
+        "silent_row_drop_or_formula_failure"
+      ],
+      "human_summary": "`composition_total_pct` contains missing values or explicit spreadsheet error states that may break downstream processing.",
+      "machine_action_hint": "resolve_missing_values_and_spreadsheet_errors_before_ingestion",
+      "children": [
+        {
+          "finding_id": "F0009",
+          "state_id": "R10C::composition_total_pct",
+          "row_number": 10,
+          "related_rows": [
+            10
+          ],
+          "column": "composition_total_pct",
+          "raw_value": "",
+          "normalized_value": null,
+          "rule_id": "MISSING_VALUE",
+          "severity": "low",
+          "impact_level": "low",
+          "downstream_risk": [
+            "incomplete_record",
+            "pipeline_failure",
+            "silent_row_drop_or_formula_failure"
+          ],
+          "why": "Cell is empty or uses a missing-value marker.",
+          "possible_cause": "Missing input, incomplete paste, export truncation, or intentionally blank value.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G006"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F0001",
+      "state_id": "R5C::density_g_cm3",
+      "row_number": 5,
+      "related_rows": [
+        5
+      ],
+      "column": "density_g_cm3",
+      "raw_value": "-2.71",
+      "normalized_value": null,
+      "rule_id": "DOMAIN_NEGATIVE_DENSITY",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "aggregation_distortion",
+        "model_feature_pollution",
+        "business_or_scientific_metric_drift"
+      ],
+      "why": "Density-like column contains a negative value.",
+      "possible_cause": "Sign error, pasted wrong field, unit mismatch, or invalid experimental record.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0002",
+      "state_id": "R7C::temperature_C",
+      "row_number": 7,
+      "related_rows": [
+        7
+      ],
+      "column": "temperature_C",
+      "raw_value": "99999",
+      "normalized_value": null,
+      "rule_id": "DOMAIN_TEMPERATURE_RANGE",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "aggregation_distortion",
+        "model_feature_pollution",
+        "business_or_scientific_metric_drift"
+      ],
+      "why": "Temperature-like value is outside a broad physical plausibility range.",
+      "possible_cause": "Unit mismatch, extra digits, copied wrong column, or sensor/export error.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G002"
+    },
+    {
+      "finding_id": "F0003",
+      "state_id": "R8C::tensile_strength_MPa",
+      "row_number": 8,
+      "related_rows": [
+        8
+      ],
+      "column": "tensile_strength_MPa",
+      "raw_value": "#VALUE!",
+      "normalized_value": null,
+      "rule_id": "EXCEL_ERROR_VALUE",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "incomplete_record",
+        "pipeline_failure",
+        "silent_row_drop_or_formula_failure"
+      ],
+      "why": "Cell contains an Excel-style error value.",
+      "possible_cause": "Broken formula, lookup failure, range mismatch, invalid operation, or upstream dirty value.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G004"
+    },
+    {
+      "finding_id": "F0004",
+      "state_id": "R6C::tensile_strength_MPa",
+      "row_number": 6,
+      "related_rows": [
+        6
+      ],
+      "column": "tensile_strength_MPa",
+      "raw_value": "52600",
+      "normalized_value": null,
+      "rule_id": "MAGNITUDE_ANOMALY",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "aggregation_distortion",
+        "model_feature_pollution",
+        "business_or_scientific_metric_drift"
+      ],
+      "why": "Value is near a power-of-ten jump relative to median 522; ratio approximately 100.766.",
+      "possible_cause": "Possible extra zero, missing zero, unit mismatch, decimal shift, or scale conversion error.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G003"
+    },
+    {
+      "finding_id": "F0005",
+      "state_id": "R5C::density_g_cm3",
+      "row_number": 5,
+      "related_rows": [
+        5
+      ],
+      "column": "density_g_cm3",
+      "raw_value": "-2.71",
+      "normalized_value": null,
+      "rule_id": "NUMERIC_OUTLIER",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "aggregation_distortion",
+        "model_feature_pollution",
+        "business_or_scientific_metric_drift"
+      ],
+      "why": "value is far from column median 2.7 using MAD threshold",
+      "possible_cause": "Extra zero, unit mismatch, wrong paste, wrong row alignment, or true rare event requiring review.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0006",
+      "state_id": "R6C::tensile_strength_MPa",
+      "row_number": 6,
+      "related_rows": [
+        6
+      ],
+      "column": "tensile_strength_MPa",
+      "raw_value": "52600",
+      "normalized_value": null,
+      "rule_id": "NUMERIC_OUTLIER",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "aggregation_distortion",
+        "model_feature_pollution",
+        "business_or_scientific_metric_drift"
+      ],
+      "why": "value is far from column median 522 using MAD threshold; value/median ratio is approximately 100.766",
+      "possible_cause": "Extra zero, unit mismatch, wrong paste, wrong row alignment, or true rare event requiring review.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G003"
+    },
+    {
+      "finding_id": "F0007",
+      "state_id": "R7C::temperature_C",
+      "row_number": 7,
+      "related_rows": [
+        7
+      ],
+      "column": "temperature_C",
+      "raw_value": "99999",
+      "normalized_value": null,
+      "rule_id": "NUMERIC_OUTLIER",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "aggregation_distortion",
+        "model_feature_pollution",
+        "business_or_scientific_metric_drift"
+      ],
+      "why": "value/median ratio is approximately 3999.96",
+      "possible_cause": "Extra zero, unit mismatch, wrong paste, wrong row alignment, or true rare event requiring review.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G002"
+    },
+    {
+      "finding_id": "F0008",
+      "state_id": "R9C::composition_total_pct",
+      "row_number": 9,
+      "related_rows": [
+        9
+      ],
+      "column": "composition_total_pct",
+      "raw_value": "104.5",
+      "normalized_value": null,
+      "rule_id": "DOMAIN_PERCENT_RANGE",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "aggregation_distortion",
+        "model_feature_pollution",
+        "business_or_scientific_metric_drift"
+      ],
+      "why": "Percentage-like column is outside 0-100 range.",
+      "possible_cause": "Composition total mismatch, unit mismatch, or percentage/fraction confusion.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G005"
+    },
+    {
+      "finding_id": "F0009",
+      "state_id": "R10C::composition_total_pct",
+      "row_number": 10,
+      "related_rows": [
+        10
+      ],
+      "column": "composition_total_pct",
+      "raw_value": "",
+      "normalized_value": null,
+      "rule_id": "MISSING_VALUE",
+      "severity": "low",
+      "impact_level": "low",
+      "downstream_risk": [
+        "incomplete_record",
+        "pipeline_failure",
+        "silent_row_drop_or_formula_failure"
+      ],
+      "why": "Cell is empty or uses a missing-value marker.",
+      "possible_cause": "Missing input, incomplete paste, export truncation, or intentionally blank value.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G006"
+    }
+  ],
+  "claim_boundary": {
+    "safe_claim": "This report identifies suspicious rows, cells, columns, values, and grouped root-cause risks.",
+    "unsafe_claim": "This report does not identify the original user action without before/after files or action logs."
+  }
+}

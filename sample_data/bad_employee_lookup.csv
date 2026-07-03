@@ -1,0 +1,11 @@
+employee_id,hours,department,source_note
+00123,8,Sales,normal
+123,7,Sales,numeric-looking duplicate of 00123
+"123 ",8,Sales,trailing whitespace
+EMP-001,8,Ops,normal
+"EMP-001 ",9,Ops,trailing whitespace duplicate
+EMP-002,8,Ops,normal
+EMP-003,,Ops,missing hours
+EMP-004,28,Support,unusually high daily hours
+EMP-005,#N/A,Support,error value
+EMP-006,8,Support,normal

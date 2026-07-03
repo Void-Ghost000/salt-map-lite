@@ -1,0 +1,862 @@
+{
+  "schema_version": "salt-map-lite-tree-v0.1a",
+  "version": "0.1.1",
+  "generated_at": "2026-07-03T09:15:42",
+  "input_file": "sample_data\\bad_sales.csv",
+  "encoding": "utf-8-sig",
+  "delimiter": ",",
+  "row_count": 10,
+  "column_count": 6,
+  "finding_count": 13,
+  "group_count": 8,
+  "evidence_tier": "suspect_localization_only",
+  "groups": [
+    {
+      "group_id": "G001",
+      "group_type": "numeric_integrity",
+      "title": "Numeric integrity risk in `unit_price`",
+      "severity": "high",
+      "impact_level": "high",
+      "affected_columns": [
+        "unit_price"
+      ],
+      "affected_rows": [
+        6
+      ],
+      "child_finding_ids": [
+        "F0003",
+        "F0004"
+      ],
+      "child_count": 2,
+      "downstream_risk": [
+        "aggregation_distortion",
+        "business_or_scientific_metric_drift",
+        "model_feature_pollution"
+      ],
+      "human_summary": "`unit_price` contains numeric values that may distort aggregation, reports, model features, or downstream metrics.",
+      "machine_action_hint": "review_numeric_outliers_units_and_domain_constraints",
+      "children": [
+        {
+          "finding_id": "F0003",
+          "state_id": "R6C::unit_price",
+          "row_number": 6,
+          "related_rows": [
+            6
+          ],
+          "column": "unit_price",
+          "raw_value": "45000",
+          "normalized_value": null,
+          "rule_id": "MAGNITUDE_ANOMALY",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "aggregation_distortion",
+            "model_feature_pollution",
+            "business_or_scientific_metric_drift"
+          ],
+          "why": "Value is near a power-of-ten jump relative to median 3900; ratio approximately 11.5385.",
+          "possible_cause": "Possible extra zero, missing zero, unit mismatch, decimal shift, or scale conversion error.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        },
+        {
+          "finding_id": "F0004",
+          "state_id": "R6C::unit_price",
+          "row_number": 6,
+          "related_rows": [
+            6
+          ],
+          "column": "unit_price",
+          "raw_value": "45000",
+          "normalized_value": null,
+          "rule_id": "NUMERIC_OUTLIER",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "aggregation_distortion",
+            "model_feature_pollution",
+            "business_or_scientific_metric_drift"
+          ],
+          "why": "value is far from column median 3900 using MAD threshold; value/median ratio is approximately 11.5385",
+          "possible_cause": "Extra zero, unit mismatch, wrong paste, wrong row alignment, or true rare event requiring review.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        }
+      ]
+    },
+    {
+      "group_id": "G002",
+      "group_type": "arithmetic_invariant",
+      "title": "Arithmetic invariant mismatch around `total`",
+      "severity": "high",
+      "impact_level": "high",
+      "affected_columns": [
+        "total"
+      ],
+      "affected_rows": [
+        6
+      ],
+      "child_finding_ids": [
+        "F0001"
+      ],
+      "child_count": 1,
+      "downstream_risk": [
+        "billing_or_financial_miscalculation",
+        "downstream_metric_drift",
+        "reporting_total_mismatch"
+      ],
+      "human_summary": "A simple arithmetic relationship appears inconsistent. Review row alignment, formulas, and pasted values.",
+      "machine_action_hint": "verify_formula_or_row_alignment_before_reporting",
+      "children": [
+        {
+          "finding_id": "F0001",
+          "state_id": "R6C::total",
+          "row_number": 6,
+          "related_rows": [
+            6
+          ],
+          "column": "total",
+          "raw_value": "9000",
+          "normalized_value": null,
+          "rule_id": "ARITHMETIC_RELATION_MISMATCH",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "reporting_total_mismatch",
+            "billing_or_financial_miscalculation",
+            "downstream_metric_drift"
+          ],
+          "why": "Expected quantity * unit_price approximately 90000, but observed total = 9000.",
+          "possible_cause": "Wrong total formula, pasted wrong total, unit price typo, quantity typo, or row alignment mismatch.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G002"
+        }
+      ]
+    },
+    {
+      "group_id": "G003",
+      "group_type": "missing_or_error_state",
+      "title": "Missing or error-state risk in `total`",
+      "severity": "high",
+      "impact_level": "high",
+      "affected_columns": [
+        "total"
+      ],
+      "affected_rows": [
+        11
+      ],
+      "child_finding_ids": [
+        "F0002"
+      ],
+      "child_count": 1,
+      "downstream_risk": [
+        "incomplete_record",
+        "pipeline_failure",
+        "silent_row_drop_or_formula_failure"
+      ],
+      "human_summary": "`total` contains missing values or explicit spreadsheet error states that may break downstream processing.",
+      "machine_action_hint": "resolve_missing_values_and_spreadsheet_errors_before_ingestion",
+      "children": [
+        {
+          "finding_id": "F0002",
+          "state_id": "R11C::total",
+          "row_number": 11,
+          "related_rows": [
+            11
+          ],
+          "column": "total",
+          "raw_value": "#VALUE!",
+          "normalized_value": null,
+          "rule_id": "EXCEL_ERROR_VALUE",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "incomplete_record",
+            "pipeline_failure",
+            "silent_row_drop_or_formula_failure"
+          ],
+          "why": "Cell contains an Excel-style error value.",
+          "possible_cause": "Broken formula, lookup failure, range mismatch, invalid operation, or upstream dirty value.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G003"
+        }
+      ]
+    },
+    {
+      "group_id": "G004",
+      "group_type": "identity_consistency",
+      "title": "Identity consistency risk in `sku`",
+      "severity": "medium",
+      "impact_level": "medium",
+      "affected_columns": [
+        "sku"
+      ],
+      "affected_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "child_finding_ids": [
+        "F0007",
+        "F0008",
+        "F0009",
+        "F0010",
+        "F0011"
+      ],
+      "child_count": 5,
+      "downstream_risk": [
+        "ai_pipeline_identity_split_or_merge",
+        "dedup_error",
+        "join_key_collision",
+        "lookup_mismatch"
+      ],
+      "human_summary": "`sku` appears to be an identity/key column. Inconsistent formatting can break exact lookup, join, deduplication, reporting, or AI ingestion.",
+      "machine_action_hint": "normalize_key_column_before_lookup_join_or_ai_ingestion",
+      "children": [
+        {
+          "finding_id": "F0007",
+          "state_id": "C::sku",
+          "row_number": null,
+          "related_rows": [
+            2,
+            7
+          ],
+          "column": "sku",
+          "raw_value": "SKU-ALPHA, SKU-ALPHA",
+          "normalized_value": "sku-alpha, sku-alpha",
+          "rule_id": "DUPLICATE_KEY_CANDIDATE",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Duplicate key-like value appears at rows 2, 7.",
+          "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G004"
+        },
+        {
+          "finding_id": "F0008",
+          "state_id": "C::sku",
+          "row_number": null,
+          "related_rows": [
+            3,
+            8
+          ],
+          "column": "sku",
+          "raw_value": "SKU-BETA, SKU-BETA",
+          "normalized_value": "sku-beta, sku-beta",
+          "rule_id": "DUPLICATE_KEY_CANDIDATE",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Duplicate key-like value appears at rows 3, 8.",
+          "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G004"
+        },
+        {
+          "finding_id": "F0009",
+          "state_id": "C::sku",
+          "row_number": null,
+          "related_rows": [
+            4,
+            9
+          ],
+          "column": "sku",
+          "raw_value": "SKU-GAMMA, SKU-GAMMA",
+          "normalized_value": "sku-gamma, sku-gamma",
+          "rule_id": "DUPLICATE_KEY_CANDIDATE",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Duplicate key-like value appears at rows 4, 9.",
+          "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G004"
+        },
+        {
+          "finding_id": "F0010",
+          "state_id": "C::sku",
+          "row_number": null,
+          "related_rows": [
+            5,
+            10
+          ],
+          "column": "sku",
+          "raw_value": "SKU-DELTA, SKU-DELTA",
+          "normalized_value": "sku-delta, sku-delta",
+          "rule_id": "DUPLICATE_KEY_CANDIDATE",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Duplicate key-like value appears at rows 5, 10.",
+          "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G004"
+        },
+        {
+          "finding_id": "F0011",
+          "state_id": "C::sku",
+          "row_number": null,
+          "related_rows": [
+            6,
+            11
+          ],
+          "column": "sku",
+          "raw_value": "SKU-OMEGA, SKU-OMEGA",
+          "normalized_value": "sku-omega, sku-omega",
+          "rule_id": "DUPLICATE_KEY_CANDIDATE",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Duplicate key-like value appears at rows 6, 11.",
+          "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G004"
+        }
+      ]
+    },
+    {
+      "group_id": "G005",
+      "group_type": "column_type_drift",
+      "title": "Column type drift in `quantity`",
+      "severity": "medium",
+      "impact_level": "medium",
+      "affected_columns": [
+        "quantity"
+      ],
+      "affected_rows": [
+        8
+      ],
+      "child_finding_ids": [
+        "F0005"
+      ],
+      "child_count": 1,
+      "downstream_risk": [
+        "ai_ingestion_schema_drift",
+        "filter_or_groupby_mismatch",
+        "type_casting_error"
+      ],
+      "human_summary": "`quantity` mixes data types. This can cause schema drift, sort/filter mismatch, or downstream parsing errors.",
+      "machine_action_hint": "standardize_column_type_before_downstream_processing",
+      "children": [
+        {
+          "finding_id": "F0005",
+          "state_id": "R8C::quantity",
+          "row_number": 8,
+          "related_rows": [
+            8
+          ],
+          "column": "quantity",
+          "raw_value": "two",
+          "normalized_value": null,
+          "rule_id": "COLUMN_TYPE_MIXING",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "type_casting_error",
+            "filter_or_groupby_mismatch",
+            "ai_ingestion_schema_drift"
+          ],
+          "why": "Column mixes numeric and text-like values. This cell is text, while the column is mostly numeric.",
+          "possible_cause": "Text-vs-number mismatch, pasted value, import conversion, or inconsistent data entry.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G005"
+        }
+      ]
+    },
+    {
+      "group_id": "G006",
+      "group_type": "general_data_quality",
+      "title": "General data quality risk in `total`",
+      "severity": "medium",
+      "impact_level": "medium",
+      "affected_columns": [
+        "total"
+      ],
+      "affected_rows": [
+        5,
+        10
+      ],
+      "child_finding_ids": [
+        "F0012"
+      ],
+      "child_count": 1,
+      "downstream_risk": [
+        "general_data_quality_risk"
+      ],
+      "human_summary": "This group contains general suspicious table-state findings.",
+      "machine_action_hint": "review_group_before_downstream_use",
+      "children": [
+        {
+          "finding_id": "F0012",
+          "state_id": "C::total",
+          "row_number": null,
+          "related_rows": [
+            5,
+            10
+          ],
+          "column": "total",
+          "raw_value": "7800, 7800",
+          "normalized_value": null,
+          "rule_id": "DUPLICATE_KEY_CANDIDATE",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "general_data_quality_risk"
+          ],
+          "why": "Duplicate key-like value appears at rows 5, 10.",
+          "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G006"
+        }
+      ]
+    },
+    {
+      "group_id": "G007",
+      "group_type": "identity_consistency",
+      "title": "Identity consistency risk in `customer_id`",
+      "severity": "medium",
+      "impact_level": "medium",
+      "affected_columns": [
+        "customer_id"
+      ],
+      "affected_rows": [
+        7
+      ],
+      "child_finding_ids": [
+        "F0006"
+      ],
+      "child_count": 1,
+      "downstream_risk": [
+        "ai_pipeline_identity_split_or_merge",
+        "dedup_error",
+        "join_key_collision",
+        "lookup_mismatch"
+      ],
+      "human_summary": "`customer_id` appears to be an identity/key column. Inconsistent formatting can break exact lookup, join, deduplication, reporting, or AI ingestion.",
+      "machine_action_hint": "normalize_key_column_before_lookup_join_or_ai_ingestion",
+      "children": [
+        {
+          "finding_id": "F0006",
+          "state_id": "R7C::customer_id",
+          "row_number": 7,
+          "related_rows": [
+            7
+          ],
+          "column": "customer_id",
+          "raw_value": "C006 ",
+          "normalized_value": "c006",
+          "rule_id": "DIRTY_TEXT_VALUE",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Text contains dirty formatting: leading/trailing whitespace.",
+          "possible_cause": "Copy-paste contamination, hidden whitespace, exported system padding, or manual edit drift.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G007"
+        }
+      ]
+    },
+    {
+      "group_id": "G008",
+      "group_type": "missing_or_error_state",
+      "title": "Missing or error-state risk in `unit_price`",
+      "severity": "low",
+      "impact_level": "low",
+      "affected_columns": [
+        "unit_price"
+      ],
+      "affected_rows": [
+        10
+      ],
+      "child_finding_ids": [
+        "F0013"
+      ],
+      "child_count": 1,
+      "downstream_risk": [
+        "incomplete_record",
+        "pipeline_failure",
+        "silent_row_drop_or_formula_failure"
+      ],
+      "human_summary": "`unit_price` contains missing values or explicit spreadsheet error states that may break downstream processing.",
+      "machine_action_hint": "resolve_missing_values_and_spreadsheet_errors_before_ingestion",
+      "children": [
+        {
+          "finding_id": "F0013",
+          "state_id": "R10C::unit_price",
+          "row_number": 10,
+          "related_rows": [
+            10
+          ],
+          "column": "unit_price",
+          "raw_value": "",
+          "normalized_value": null,
+          "rule_id": "MISSING_VALUE",
+          "severity": "low",
+          "impact_level": "low",
+          "downstream_risk": [
+            "incomplete_record",
+            "pipeline_failure",
+            "silent_row_drop_or_formula_failure"
+          ],
+          "why": "Cell is empty or uses a missing-value marker.",
+          "possible_cause": "Missing input, incomplete paste, export truncation, or intentionally blank value.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G008"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F0001",
+      "state_id": "R6C::total",
+      "row_number": 6,
+      "related_rows": [
+        6
+      ],
+      "column": "total",
+      "raw_value": "9000",
+      "normalized_value": null,
+      "rule_id": "ARITHMETIC_RELATION_MISMATCH",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "reporting_total_mismatch",
+        "billing_or_financial_miscalculation",
+        "downstream_metric_drift"
+      ],
+      "why": "Expected quantity * unit_price approximately 90000, but observed total = 9000.",
+      "possible_cause": "Wrong total formula, pasted wrong total, unit price typo, quantity typo, or row alignment mismatch.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G002"
+    },
+    {
+      "finding_id": "F0002",
+      "state_id": "R11C::total",
+      "row_number": 11,
+      "related_rows": [
+        11
+      ],
+      "column": "total",
+      "raw_value": "#VALUE!",
+      "normalized_value": null,
+      "rule_id": "EXCEL_ERROR_VALUE",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "incomplete_record",
+        "pipeline_failure",
+        "silent_row_drop_or_formula_failure"
+      ],
+      "why": "Cell contains an Excel-style error value.",
+      "possible_cause": "Broken formula, lookup failure, range mismatch, invalid operation, or upstream dirty value.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G003"
+    },
+    {
+      "finding_id": "F0003",
+      "state_id": "R6C::unit_price",
+      "row_number": 6,
+      "related_rows": [
+        6
+      ],
+      "column": "unit_price",
+      "raw_value": "45000",
+      "normalized_value": null,
+      "rule_id": "MAGNITUDE_ANOMALY",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "aggregation_distortion",
+        "model_feature_pollution",
+        "business_or_scientific_metric_drift"
+      ],
+      "why": "Value is near a power-of-ten jump relative to median 3900; ratio approximately 11.5385.",
+      "possible_cause": "Possible extra zero, missing zero, unit mismatch, decimal shift, or scale conversion error.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0004",
+      "state_id": "R6C::unit_price",
+      "row_number": 6,
+      "related_rows": [
+        6
+      ],
+      "column": "unit_price",
+      "raw_value": "45000",
+      "normalized_value": null,
+      "rule_id": "NUMERIC_OUTLIER",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "aggregation_distortion",
+        "model_feature_pollution",
+        "business_or_scientific_metric_drift"
+      ],
+      "why": "value is far from column median 3900 using MAD threshold; value/median ratio is approximately 11.5385",
+      "possible_cause": "Extra zero, unit mismatch, wrong paste, wrong row alignment, or true rare event requiring review.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0005",
+      "state_id": "R8C::quantity",
+      "row_number": 8,
+      "related_rows": [
+        8
+      ],
+      "column": "quantity",
+      "raw_value": "two",
+      "normalized_value": null,
+      "rule_id": "COLUMN_TYPE_MIXING",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "type_casting_error",
+        "filter_or_groupby_mismatch",
+        "ai_ingestion_schema_drift"
+      ],
+      "why": "Column mixes numeric and text-like values. This cell is text, while the column is mostly numeric.",
+      "possible_cause": "Text-vs-number mismatch, pasted value, import conversion, or inconsistent data entry.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G005"
+    },
+    {
+      "finding_id": "F0006",
+      "state_id": "R7C::customer_id",
+      "row_number": 7,
+      "related_rows": [
+        7
+      ],
+      "column": "customer_id",
+      "raw_value": "C006 ",
+      "normalized_value": "c006",
+      "rule_id": "DIRTY_TEXT_VALUE",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Text contains dirty formatting: leading/trailing whitespace.",
+      "possible_cause": "Copy-paste contamination, hidden whitespace, exported system padding, or manual edit drift.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G007"
+    },
+    {
+      "finding_id": "F0007",
+      "state_id": "C::sku",
+      "row_number": null,
+      "related_rows": [
+        2,
+        7
+      ],
+      "column": "sku",
+      "raw_value": "SKU-ALPHA, SKU-ALPHA",
+      "normalized_value": "sku-alpha, sku-alpha",
+      "rule_id": "DUPLICATE_KEY_CANDIDATE",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Duplicate key-like value appears at rows 2, 7.",
+      "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G004"
+    },
+    {
+      "finding_id": "F0008",
+      "state_id": "C::sku",
+      "row_number": null,
+      "related_rows": [
+        3,
+        8
+      ],
+      "column": "sku",
+      "raw_value": "SKU-BETA, SKU-BETA",
+      "normalized_value": "sku-beta, sku-beta",
+      "rule_id": "DUPLICATE_KEY_CANDIDATE",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Duplicate key-like value appears at rows 3, 8.",
+      "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G004"
+    },
+    {
+      "finding_id": "F0009",
+      "state_id": "C::sku",
+      "row_number": null,
+      "related_rows": [
+        4,
+        9
+      ],
+      "column": "sku",
+      "raw_value": "SKU-GAMMA, SKU-GAMMA",
+      "normalized_value": "sku-gamma, sku-gamma",
+      "rule_id": "DUPLICATE_KEY_CANDIDATE",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Duplicate key-like value appears at rows 4, 9.",
+      "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G004"
+    },
+    {
+      "finding_id": "F0010",
+      "state_id": "C::sku",
+      "row_number": null,
+      "related_rows": [
+        5,
+        10
+      ],
+      "column": "sku",
+      "raw_value": "SKU-DELTA, SKU-DELTA",
+      "normalized_value": "sku-delta, sku-delta",
+      "rule_id": "DUPLICATE_KEY_CANDIDATE",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Duplicate key-like value appears at rows 5, 10.",
+      "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G004"
+    },
+    {
+      "finding_id": "F0011",
+      "state_id": "C::sku",
+      "row_number": null,
+      "related_rows": [
+        6,
+        11
+      ],
+      "column": "sku",
+      "raw_value": "SKU-OMEGA, SKU-OMEGA",
+      "normalized_value": "sku-omega, sku-omega",
+      "rule_id": "DUPLICATE_KEY_CANDIDATE",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Duplicate key-like value appears at rows 6, 11.",
+      "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G004"
+    },
+    {
+      "finding_id": "F0012",
+      "state_id": "C::total",
+      "row_number": null,
+      "related_rows": [
+        5,
+        10
+      ],
+      "column": "total",
+      "raw_value": "7800, 7800",
+      "normalized_value": null,
+      "rule_id": "DUPLICATE_KEY_CANDIDATE",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "general_data_quality_risk"
+      ],
+      "why": "Duplicate key-like value appears at rows 5, 10.",
+      "possible_cause": "Duplicate record, many-to-one lookup, repeated export row, or non-unique identifier.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G006"
+    },
+    {
+      "finding_id": "F0013",
+      "state_id": "R10C::unit_price",
+      "row_number": 10,
+      "related_rows": [
+        10
+      ],
+      "column": "unit_price",
+      "raw_value": "",
+      "normalized_value": null,
+      "rule_id": "MISSING_VALUE",
+      "severity": "low",
+      "impact_level": "low",
+      "downstream_risk": [
+        "incomplete_record",
+        "pipeline_failure",
+        "silent_row_drop_or_formula_failure"
+      ],
+      "why": "Cell is empty or uses a missing-value marker.",
+      "possible_cause": "Missing input, incomplete paste, export truncation, or intentionally blank value.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G008"
+    }
+  ],
+  "claim_boundary": {
+    "safe_claim": "This report identifies suspicious rows, cells, columns, values, and grouped root-cause risks.",
+    "unsafe_claim": "This report does not identify the original user action without before/after files or action logs."
+  }
+}

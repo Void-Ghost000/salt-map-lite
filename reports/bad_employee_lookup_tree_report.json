@@ -1,0 +1,688 @@
+{
+  "schema_version": "salt-map-lite-tree-v0.1a",
+  "version": "0.1.1",
+  "generated_at": "2026-07-03T09:15:43",
+  "input_file": "sample_data\\bad_employee_lookup.csv",
+  "encoding": "utf-8-sig",
+  "delimiter": ",",
+  "row_count": 10,
+  "column_count": 4,
+  "finding_count": 12,
+  "group_count": 3,
+  "evidence_tier": "suspect_localization_only",
+  "groups": [
+    {
+      "group_id": "G001",
+      "group_type": "identity_consistency",
+      "title": "Identity consistency risk in `employee_id`",
+      "severity": "high",
+      "impact_level": "high",
+      "affected_columns": [
+        "employee_id"
+      ],
+      "affected_rows": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "child_finding_ids": [
+        "F0002",
+        "F0003",
+        "F0005",
+        "F0006",
+        "F0007",
+        "F0008",
+        "F0009",
+        "F0011"
+      ],
+      "child_count": 8,
+      "downstream_risk": [
+        "ai_pipeline_identity_split_or_merge",
+        "dedup_error",
+        "join_key_collision",
+        "lookup_mismatch"
+      ],
+      "human_summary": "`employee_id` appears to be an identity/key column. Inconsistent formatting can break exact lookup, join, deduplication, reporting, or AI ingestion.",
+      "machine_action_hint": "normalize_key_column_before_lookup_join_or_ai_ingestion",
+      "children": [
+        {
+          "finding_id": "F0002",
+          "state_id": "C::employee_id",
+          "row_number": null,
+          "related_rows": [
+            2,
+            3,
+            4
+          ],
+          "column": "employee_id",
+          "raw_value": "00123, 123, 123 ",
+          "normalized_value": "123",
+          "rule_id": "NORMALIZED_DUPLICATE_KEY",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Multiple key-like values normalize to the same identity `123` at rows 2, 3, 4.",
+          "possible_cause": "Whitespace, casing, leading zero, or type normalization may collapse distinct-looking keys.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        },
+        {
+          "finding_id": "F0003",
+          "state_id": "C::employee_id",
+          "row_number": null,
+          "related_rows": [
+            5,
+            6
+          ],
+          "column": "employee_id",
+          "raw_value": "EMP-001, EMP-001 ",
+          "normalized_value": "emp-001",
+          "rule_id": "NORMALIZED_DUPLICATE_KEY",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Multiple key-like values normalize to the same identity `emp-001` at rows 5, 6.",
+          "possible_cause": "Whitespace, casing, leading zero, or type normalization may collapse distinct-looking keys.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        },
+        {
+          "finding_id": "F0005",
+          "state_id": "R2C::employee_id",
+          "row_number": 2,
+          "related_rows": [
+            2
+          ],
+          "column": "employee_id",
+          "raw_value": "00123",
+          "normalized_value": "123",
+          "rule_id": "COLUMN_TYPE_MIXING",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Column mixes numeric and text-like values. This cell is numeric, while the column is mostly text.",
+          "possible_cause": "Text-vs-number mismatch, pasted value, import conversion, or inconsistent data entry.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        },
+        {
+          "finding_id": "F0006",
+          "state_id": "R3C::employee_id",
+          "row_number": 3,
+          "related_rows": [
+            3
+          ],
+          "column": "employee_id",
+          "raw_value": "123",
+          "normalized_value": "123",
+          "rule_id": "COLUMN_TYPE_MIXING",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Column mixes numeric and text-like values. This cell is numeric, while the column is mostly text.",
+          "possible_cause": "Text-vs-number mismatch, pasted value, import conversion, or inconsistent data entry.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        },
+        {
+          "finding_id": "F0007",
+          "state_id": "R4C::employee_id",
+          "row_number": 4,
+          "related_rows": [
+            4
+          ],
+          "column": "employee_id",
+          "raw_value": "123 ",
+          "normalized_value": "123",
+          "rule_id": "COLUMN_TYPE_MIXING",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Column mixes numeric and text-like values. This cell is numeric, while the column is mostly text.",
+          "possible_cause": "Text-vs-number mismatch, pasted value, import conversion, or inconsistent data entry.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        },
+        {
+          "finding_id": "F0008",
+          "state_id": "R4C::employee_id",
+          "row_number": 4,
+          "related_rows": [
+            4
+          ],
+          "column": "employee_id",
+          "raw_value": "123 ",
+          "normalized_value": "123",
+          "rule_id": "DIRTY_TEXT_VALUE",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Text contains dirty formatting: leading/trailing whitespace.",
+          "possible_cause": "Copy-paste contamination, hidden whitespace, exported system padding, or manual edit drift.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        },
+        {
+          "finding_id": "F0009",
+          "state_id": "R6C::employee_id",
+          "row_number": 6,
+          "related_rows": [
+            6
+          ],
+          "column": "employee_id",
+          "raw_value": "EMP-001 ",
+          "normalized_value": "emp-001",
+          "rule_id": "DIRTY_TEXT_VALUE",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Text contains dirty formatting: leading/trailing whitespace.",
+          "possible_cause": "Copy-paste contamination, hidden whitespace, exported system padding, or manual edit drift.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        },
+        {
+          "finding_id": "F0011",
+          "state_id": "R2C::employee_id",
+          "row_number": 2,
+          "related_rows": [
+            2
+          ],
+          "column": "employee_id",
+          "raw_value": "00123",
+          "normalized_value": "123",
+          "rule_id": "LEADING_ZERO_KEY_RISK",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "lookup_mismatch",
+            "join_key_collision",
+            "dedup_error",
+            "ai_pipeline_identity_split_or_merge"
+          ],
+          "why": "Key-like value has leading zeros. Excel or CSV import may silently convert it.",
+          "possible_cause": "ID stored as text in one table and number in another; possible lookup failure.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G001"
+        }
+      ]
+    },
+    {
+      "group_id": "G002",
+      "group_type": "missing_or_error_state",
+      "title": "Missing or error-state risk in `hours`",
+      "severity": "high",
+      "impact_level": "high",
+      "affected_columns": [
+        "hours"
+      ],
+      "affected_rows": [
+        8,
+        10
+      ],
+      "child_finding_ids": [
+        "F0001",
+        "F0012"
+      ],
+      "child_count": 2,
+      "downstream_risk": [
+        "incomplete_record",
+        "pipeline_failure",
+        "silent_row_drop_or_formula_failure"
+      ],
+      "human_summary": "`hours` contains missing values or explicit spreadsheet error states that may break downstream processing.",
+      "machine_action_hint": "resolve_missing_values_and_spreadsheet_errors_before_ingestion",
+      "children": [
+        {
+          "finding_id": "F0001",
+          "state_id": "R10C::hours",
+          "row_number": 10,
+          "related_rows": [
+            10
+          ],
+          "column": "hours",
+          "raw_value": "#N/A",
+          "normalized_value": null,
+          "rule_id": "EXCEL_ERROR_VALUE",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "incomplete_record",
+            "pipeline_failure",
+            "silent_row_drop_or_formula_failure"
+          ],
+          "why": "Cell contains an Excel-style error value.",
+          "possible_cause": "Broken formula, lookup failure, range mismatch, invalid operation, or upstream dirty value.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G002"
+        },
+        {
+          "finding_id": "F0012",
+          "state_id": "R8C::hours",
+          "row_number": 8,
+          "related_rows": [
+            8
+          ],
+          "column": "hours",
+          "raw_value": "",
+          "normalized_value": null,
+          "rule_id": "MISSING_VALUE",
+          "severity": "low",
+          "impact_level": "low",
+          "downstream_risk": [
+            "incomplete_record",
+            "pipeline_failure",
+            "silent_row_drop_or_formula_failure"
+          ],
+          "why": "Cell is empty or uses a missing-value marker.",
+          "possible_cause": "Missing input, incomplete paste, export truncation, or intentionally blank value.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G002"
+        }
+      ]
+    },
+    {
+      "group_id": "G003",
+      "group_type": "numeric_integrity",
+      "title": "Numeric integrity risk in `hours`",
+      "severity": "high",
+      "impact_level": "high",
+      "affected_columns": [
+        "hours"
+      ],
+      "affected_rows": [
+        9
+      ],
+      "child_finding_ids": [
+        "F0004",
+        "F0010"
+      ],
+      "child_count": 2,
+      "downstream_risk": [
+        "aggregation_distortion",
+        "business_or_scientific_metric_drift",
+        "model_feature_pollution"
+      ],
+      "human_summary": "`hours` contains numeric values that may distort aggregation, reports, model features, or downstream metrics.",
+      "machine_action_hint": "review_numeric_outliers_units_and_domain_constraints",
+      "children": [
+        {
+          "finding_id": "F0004",
+          "state_id": "R9C::hours",
+          "row_number": 9,
+          "related_rows": [
+            9
+          ],
+          "column": "hours",
+          "raw_value": "28",
+          "normalized_value": null,
+          "rule_id": "NUMERIC_OUTLIER",
+          "severity": "high",
+          "impact_level": "high",
+          "downstream_risk": [
+            "aggregation_distortion",
+            "model_feature_pollution",
+            "business_or_scientific_metric_drift"
+          ],
+          "why": "value is far from column median 8 using MAD threshold",
+          "possible_cause": "Extra zero, unit mismatch, wrong paste, wrong row alignment, or true rare event requiring review.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G003"
+        },
+        {
+          "finding_id": "F0010",
+          "state_id": "R9C::hours",
+          "row_number": 9,
+          "related_rows": [
+            9
+          ],
+          "column": "hours",
+          "raw_value": "28",
+          "normalized_value": null,
+          "rule_id": "DOMAIN_HOURS_RANGE",
+          "severity": "medium",
+          "impact_level": "medium",
+          "downstream_risk": [
+            "aggregation_distortion",
+            "model_feature_pollution",
+            "business_or_scientific_metric_drift"
+          ],
+          "why": "Hours-like value is outside a typical 0-24 daily range.",
+          "possible_cause": "Duplicate entry, weekly hours mixed with daily hours, wrong unit, or payroll export issue.",
+          "evidence_tier": "suspect_localization_only",
+          "group_id": "G003"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F0001",
+      "state_id": "R10C::hours",
+      "row_number": 10,
+      "related_rows": [
+        10
+      ],
+      "column": "hours",
+      "raw_value": "#N/A",
+      "normalized_value": null,
+      "rule_id": "EXCEL_ERROR_VALUE",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "incomplete_record",
+        "pipeline_failure",
+        "silent_row_drop_or_formula_failure"
+      ],
+      "why": "Cell contains an Excel-style error value.",
+      "possible_cause": "Broken formula, lookup failure, range mismatch, invalid operation, or upstream dirty value.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G002"
+    },
+    {
+      "finding_id": "F0002",
+      "state_id": "C::employee_id",
+      "row_number": null,
+      "related_rows": [
+        2,
+        3,
+        4
+      ],
+      "column": "employee_id",
+      "raw_value": "00123, 123, 123 ",
+      "normalized_value": "123",
+      "rule_id": "NORMALIZED_DUPLICATE_KEY",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Multiple key-like values normalize to the same identity `123` at rows 2, 3, 4.",
+      "possible_cause": "Whitespace, casing, leading zero, or type normalization may collapse distinct-looking keys.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0003",
+      "state_id": "C::employee_id",
+      "row_number": null,
+      "related_rows": [
+        5,
+        6
+      ],
+      "column": "employee_id",
+      "raw_value": "EMP-001, EMP-001 ",
+      "normalized_value": "emp-001",
+      "rule_id": "NORMALIZED_DUPLICATE_KEY",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Multiple key-like values normalize to the same identity `emp-001` at rows 5, 6.",
+      "possible_cause": "Whitespace, casing, leading zero, or type normalization may collapse distinct-looking keys.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0004",
+      "state_id": "R9C::hours",
+      "row_number": 9,
+      "related_rows": [
+        9
+      ],
+      "column": "hours",
+      "raw_value": "28",
+      "normalized_value": null,
+      "rule_id": "NUMERIC_OUTLIER",
+      "severity": "high",
+      "impact_level": "high",
+      "downstream_risk": [
+        "aggregation_distortion",
+        "model_feature_pollution",
+        "business_or_scientific_metric_drift"
+      ],
+      "why": "value is far from column median 8 using MAD threshold",
+      "possible_cause": "Extra zero, unit mismatch, wrong paste, wrong row alignment, or true rare event requiring review.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G003"
+    },
+    {
+      "finding_id": "F0005",
+      "state_id": "R2C::employee_id",
+      "row_number": 2,
+      "related_rows": [
+        2
+      ],
+      "column": "employee_id",
+      "raw_value": "00123",
+      "normalized_value": "123",
+      "rule_id": "COLUMN_TYPE_MIXING",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Column mixes numeric and text-like values. This cell is numeric, while the column is mostly text.",
+      "possible_cause": "Text-vs-number mismatch, pasted value, import conversion, or inconsistent data entry.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0006",
+      "state_id": "R3C::employee_id",
+      "row_number": 3,
+      "related_rows": [
+        3
+      ],
+      "column": "employee_id",
+      "raw_value": "123",
+      "normalized_value": "123",
+      "rule_id": "COLUMN_TYPE_MIXING",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Column mixes numeric and text-like values. This cell is numeric, while the column is mostly text.",
+      "possible_cause": "Text-vs-number mismatch, pasted value, import conversion, or inconsistent data entry.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0007",
+      "state_id": "R4C::employee_id",
+      "row_number": 4,
+      "related_rows": [
+        4
+      ],
+      "column": "employee_id",
+      "raw_value": "123 ",
+      "normalized_value": "123",
+      "rule_id": "COLUMN_TYPE_MIXING",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Column mixes numeric and text-like values. This cell is numeric, while the column is mostly text.",
+      "possible_cause": "Text-vs-number mismatch, pasted value, import conversion, or inconsistent data entry.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0008",
+      "state_id": "R4C::employee_id",
+      "row_number": 4,
+      "related_rows": [
+        4
+      ],
+      "column": "employee_id",
+      "raw_value": "123 ",
+      "normalized_value": "123",
+      "rule_id": "DIRTY_TEXT_VALUE",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Text contains dirty formatting: leading/trailing whitespace.",
+      "possible_cause": "Copy-paste contamination, hidden whitespace, exported system padding, or manual edit drift.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0009",
+      "state_id": "R6C::employee_id",
+      "row_number": 6,
+      "related_rows": [
+        6
+      ],
+      "column": "employee_id",
+      "raw_value": "EMP-001 ",
+      "normalized_value": "emp-001",
+      "rule_id": "DIRTY_TEXT_VALUE",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Text contains dirty formatting: leading/trailing whitespace.",
+      "possible_cause": "Copy-paste contamination, hidden whitespace, exported system padding, or manual edit drift.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0010",
+      "state_id": "R9C::hours",
+      "row_number": 9,
+      "related_rows": [
+        9
+      ],
+      "column": "hours",
+      "raw_value": "28",
+      "normalized_value": null,
+      "rule_id": "DOMAIN_HOURS_RANGE",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "aggregation_distortion",
+        "model_feature_pollution",
+        "business_or_scientific_metric_drift"
+      ],
+      "why": "Hours-like value is outside a typical 0-24 daily range.",
+      "possible_cause": "Duplicate entry, weekly hours mixed with daily hours, wrong unit, or payroll export issue.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G003"
+    },
+    {
+      "finding_id": "F0011",
+      "state_id": "R2C::employee_id",
+      "row_number": 2,
+      "related_rows": [
+        2
+      ],
+      "column": "employee_id",
+      "raw_value": "00123",
+      "normalized_value": "123",
+      "rule_id": "LEADING_ZERO_KEY_RISK",
+      "severity": "medium",
+      "impact_level": "medium",
+      "downstream_risk": [
+        "lookup_mismatch",
+        "join_key_collision",
+        "dedup_error",
+        "ai_pipeline_identity_split_or_merge"
+      ],
+      "why": "Key-like value has leading zeros. Excel or CSV import may silently convert it.",
+      "possible_cause": "ID stored as text in one table and number in another; possible lookup failure.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G001"
+    },
+    {
+      "finding_id": "F0012",
+      "state_id": "R8C::hours",
+      "row_number": 8,
+      "related_rows": [
+        8
+      ],
+      "column": "hours",
+      "raw_value": "",
+      "normalized_value": null,
+      "rule_id": "MISSING_VALUE",
+      "severity": "low",
+      "impact_level": "low",
+      "downstream_risk": [
+        "incomplete_record",
+        "pipeline_failure",
+        "silent_row_drop_or_formula_failure"
+      ],
+      "why": "Cell is empty or uses a missing-value marker.",
+      "possible_cause": "Missing input, incomplete paste, export truncation, or intentionally blank value.",
+      "evidence_tier": "suspect_localization_only",
+      "group_id": "G002"
+    }
+  ],
+  "claim_boundary": {
+    "safe_claim": "This report identifies suspicious rows, cells, columns, values, and grouped root-cause risks.",
+    "unsafe_claim": "This report does not identify the original user action without before/after files or action logs."
+  }
+}

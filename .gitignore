@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local user input/output
+input/*
+!input/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# Local temp / editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Internal patch / backup files
+*_backup.py
+*_before_*.py
+scripts/patch_*.py

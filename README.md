@@ -11,6 +11,29 @@ Current positioning:
 
 Local-first CSV consistency triage before lookup, join, reporting, or AI ingestion.
 
+## Quick Try With Your Own CSV
+
+You can test SALT-MAP Lite with your own CSV files locally.
+
+1. Put one or more `.csv` files into:
+
+       input/
+
+2. Run:
+
+       .\scripts\run_user_csv.ps1
+
+3. Reports will be generated into:
+
+       outputs/
+
+Each CSV produces:
+
+- `<name>_tree_report.md` for human review
+- `<name>_tree_report.json` for machines, AI tools, or data pipelines
+
+This workflow runs locally. No cloud upload is performed.
+
 ## Status
 
 Current version: v0.1a

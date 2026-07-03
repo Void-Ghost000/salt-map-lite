@@ -1,7 +1,7 @@
 {
   "schema_version": "salt-map-lite-tree-v0.1a",
   "version": "0.1.1",
-  "generated_at": "2026-07-03T09:15:43",
+  "generated_at": "2026-07-03T09:24:01",
   "input_file": "sample_data\\bad_employee_lookup.csv",
   "encoding": "utf-8-sig",
   "delimiter": ",",

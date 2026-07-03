@@ -3,7 +3,7 @@
 ## Summary
 
 - Version: `0.0.0`
-- Generated at: `2026-07-03T09:15:41`
+- Generated at: `2026-07-03T09:23:58`
 - Input file: `sample_data\bad_sales.csv`
 - Encoding: `utf-8-sig`
 - Delimiter: `,`

@@ -4,7 +4,7 @@
 
 - Version: `0.1.1`
 - Schema: `salt-map-lite-tree-v0.1a`
-- Generated at: `2026-07-03T09:15:44`
+- Generated at: `2026-07-03T09:24:02`
 - Input file: `sample_data\bad_science_data.csv`
 - Encoding: `utf-8-sig`
 - Delimiter: `,`

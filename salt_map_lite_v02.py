@@ -25,6 +25,14 @@ from salt_map_profile import (
     profile_hash as make_profile_hash,
     resolve_column_profile,
 )
+from salt_map_integrity import (
+    build_integrity_bundle,
+    integrity_diagnostic_payload,
+    integrity_exit_code,
+    render_integrity_diagnostic_markdown,
+    resolve_integrity_mode,
+    should_write_formal_outputs,
+)
 
 
 VERSION = "0.2.0-alpha.1"
@@ -736,6 +744,7 @@ def validate_evidence_tree(
 def build_v02_result(
     input_path: Path,
     profile_path: str | Path | None = None,
+    integrity_mode: str | None = None,
 ) -> dict[str, Any]:
     input_path = Path(input_path)
 
@@ -818,6 +827,17 @@ def build_v02_result(
     }
 
     validate_evidence_tree(result)
+
+    resolved_integrity_mode = resolve_integrity_mode(
+        profile,
+        integrity_mode,
+    )
+
+    result["integrity"] = build_integrity_bundle(
+        result,
+        resolved_integrity_mode,
+    )
+
     return result
 
 
@@ -981,8 +1001,11 @@ def generate_markdown(
 - Detector version: `{tree['detector_version']}`
 - Generated at: `{tree['generated_at']}`
 - Run ID: `{tree['run_id']}`
+- Integrity mode: `{tree['integrity']['mode']}`
+- Integrity status: `{tree['integrity']['status']}`
+- Integrity chain head: `{tree['integrity'].get('chain_head') or 'N/A'}`
 
-Machine IDs, raw/canonical value hashes, CTHC codes, and CTHC hashes are retained in the JSON report.
+Machine IDs, raw/canonical value hashes, CTHC codes, CTHC hashes, and integrity events are retained in the JSON report.
 
 ## Claim Boundary
 
@@ -1030,6 +1053,15 @@ def parse_args(
             "JSON evidence tree."
         ),
     )
+    parser.add_argument(
+        "--integrity-mode",
+        choices=["off", "warn", "enforce"],
+        default=None,
+        help=(
+            "Integrity gate mode. Defaults to the "
+            "active profile setting."
+        ),
+    )
 
     return parser.parse_args(argv)
 
@@ -1041,17 +1073,10 @@ def main(argv: list[str]) -> int:
         result = build_v02_result(
             Path(args.input),
             profile_path=args.profile,
+            integrity_mode=args.integrity_mode,
         )
 
         markdown_path = Path(args.out)
-        markdown_path.parent.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
-        markdown_path.write_text(
-            generate_markdown(result),
-            encoding="utf-8",
-        )
 
         json_path = (
             Path(args.json_out)
@@ -1060,25 +1085,95 @@ def main(argv: list[str]) -> int:
                 ".json"
             )
         )
-        json_path.parent.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
-        json_path.write_text(
-            json.dumps(
-                result,
-                ensure_ascii=False,
-                indent=2,
-                sort_keys=True,
-                allow_nan=False,
-            ),
-            encoding="utf-8",
+
+        bundle = result["integrity"]
+
+        exit_code = integrity_exit_code(
+            bundle["mode"],
+            bundle["status"],
         )
 
-        print(
-            "SALT-MAP Lite v0.2 "
-            "PROFILE/EVIDENCE PASS"
+        formal_allowed = should_write_formal_outputs(
+            bundle["mode"],
+            bundle["status"],
         )
+
+        if formal_allowed:
+            markdown_path.parent.mkdir(
+                parents=True,
+                exist_ok=True,
+            )
+            markdown_path.write_text(
+                generate_markdown(result),
+                encoding="utf-8",
+            )
+
+            json_path.parent.mkdir(
+                parents=True,
+                exist_ok=True,
+            )
+            json_path.write_text(
+                json.dumps(
+                    result,
+                    ensure_ascii=False,
+                    indent=2,
+                    sort_keys=True,
+                    allow_nan=False,
+                ),
+                encoding="utf-8",
+            )
+
+        diagnostic_markdown_path = markdown_path.with_name(
+            markdown_path.stem
+            + ".integrity.md"
+        )
+
+        diagnostic_json_path = json_path.with_name(
+            json_path.stem
+            + ".integrity.json"
+        )
+
+        if bundle["status"] == "fail":
+            diagnostic_markdown_path.parent.mkdir(
+                parents=True,
+                exist_ok=True,
+            )
+            diagnostic_markdown_path.write_text(
+                render_integrity_diagnostic_markdown(
+                    result
+                ),
+                encoding="utf-8",
+            )
+
+            diagnostic_json_path.parent.mkdir(
+                parents=True,
+                exist_ok=True,
+            )
+            diagnostic_json_path.write_text(
+                json.dumps(
+                    integrity_diagnostic_payload(
+                        result
+                    ),
+                    ensure_ascii=False,
+                    indent=2,
+                    sort_keys=True,
+                    allow_nan=False,
+                ),
+                encoding="utf-8",
+            )
+
+        if exit_code == 0:
+            print(
+                "SALT-MAP Lite v0.2 "
+                "PROFILE/EVIDENCE PASS"
+            )
+        else:
+            print(
+                "SALT-MAP Lite v0.2 "
+                "INTEGRITY FAILURE",
+                file=sys.stderr,
+            )
+
         print(f"Input: {args.input}")
         print(
             f"Profile: "
@@ -1088,8 +1183,38 @@ def main(argv: list[str]) -> int:
             f"Profile hash: "
             f"{result['profile_hash']}"
         )
-        print(f"Markdown: {markdown_path}")
-        print(f"JSON: {json_path}")
+        print(
+            f"Integrity mode: "
+            f"{bundle['mode']}"
+        )
+        print(
+            f"Integrity status: "
+            f"{bundle['status']}"
+        )
+        print(
+            f"Integrity chain: "
+            f"{bundle.get('chain_head') or 'N/A'}"
+        )
+
+        if formal_allowed:
+            print(f"Markdown: {markdown_path}")
+            print(f"JSON: {json_path}")
+        else:
+            print(
+                "Formal outputs: REJECTED "
+                "by enforce mode"
+            )
+
+        if bundle["status"] == "fail":
+            print(
+                f"Integrity diagnostic Markdown: "
+                f"{diagnostic_markdown_path}"
+            )
+            print(
+                f"Integrity diagnostic JSON: "
+                f"{diagnostic_json_path}"
+            )
+
         print(
             f"Groups: "
             f"{result['group_count']}"
@@ -1099,7 +1224,7 @@ def main(argv: list[str]) -> int:
             f"{result['finding_count']}"
         )
 
-        return 0
+        return exit_code
 
     except Exception as exc:
         print(

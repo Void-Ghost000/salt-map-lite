@@ -1,0 +1,53 @@
+{
+  "schema_version": "salt-map-profile-v0.2",
+  "profile": {
+    "name": "lookup_join",
+    "namespace": "local",
+    "domain": "business_operations",
+    "region": "global",
+    "use_case": "lookup_join",
+    "version": "1"
+  },
+  "semantic_defaults": {
+    "identifier": {
+      "trim_whitespace": true,
+      "collapse_internal_whitespace": true,
+      "case_sensitive": false,
+      "preserve_leading_zeros": true
+    },
+    "numeric": {
+      "trim_whitespace": true
+    },
+    "date": {
+      "trim_whitespace": true
+    },
+    "category": {
+      "trim_whitespace": true,
+      "case_sensitive": false
+    },
+    "free_text": {
+      "trim_whitespace": false
+    },
+    "unknown": {
+      "trim_whitespace": false
+    }
+  },
+  "columns": {
+    "employee_id": {
+      "semantic_type": "identifier",
+      "normalization": {
+        "trim_whitespace": true,
+        "collapse_internal_whitespace": true,
+        "case_sensitive": false,
+        "preserve_leading_zeros": true
+      },
+      "severity_overrides": {
+        "LEADING_ZERO_KEY_RISK": "high",
+        "NORMALIZED_DUPLICATE_KEY": "high"
+      }
+    }
+  },
+  "integrity": {
+    "mode": "off"
+  }
+}

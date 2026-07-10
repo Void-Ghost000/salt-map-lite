@@ -1,0 +1,65 @@
+{
+  "schema_version": "salt-map-profile-v0.2",
+  "profile": {
+    "name": "ordered_ai_classification",
+    "namespace": "local",
+    "domain": "ai_data",
+    "region": "global",
+    "use_case": "ordered_classification",
+    "version": "1"
+  },
+  "semantic_defaults": {
+    "identifier": {
+      "trim_whitespace": true,
+      "collapse_internal_whitespace": true,
+      "case_sensitive": false,
+      "preserve_leading_zeros": true
+    },
+    "numeric": {
+      "trim_whitespace": true
+    },
+    "date": {
+      "trim_whitespace": true
+    },
+    "category": {
+      "trim_whitespace": true,
+      "case_sensitive": false
+    },
+    "free_text": {
+      "trim_whitespace": false
+    },
+    "unknown": {
+      "trim_whitespace": false
+    }
+  },
+  "columns": {
+    "record_id": {
+      "semantic_type": "identifier",
+      "normalization": {
+        "trim_whitespace": true,
+        "collapse_internal_whitespace": true,
+        "case_sensitive": false,
+        "preserve_leading_zeros": true
+      },
+      "severity_overrides": {}
+    },
+    "label": {
+      "semantic_type": "category",
+      "normalization": {
+        "trim_whitespace": true,
+        "case_sensitive": false
+      },
+      "severity_overrides": {}
+    },
+    "sequence": {
+      "semantic_type": "numeric",
+      "normalization": {
+        "trim_whitespace": true
+      },
+      "severity_overrides": {}
+    }
+  },
+  "integrity": {
+    "mode": "off"
+  }
+}

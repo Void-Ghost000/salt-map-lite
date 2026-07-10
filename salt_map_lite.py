@@ -152,6 +152,7 @@ def make_finding(
             "row_number": row_number,
             "column": column,
             "value": visible(value),
+            "raw_value": value,
             "why": why,
             "possible_cause": possible_cause,
             "evidence_tier": "suspect_localization_only",

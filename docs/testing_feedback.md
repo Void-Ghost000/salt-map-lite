@@ -2,7 +2,7 @@
 
 ## Current internal validation
 
-The v0.2 profile and evidence layers are validated against controlled repository samples.
+The v0.2 profile, evidence, runner, and integrity layers are validated against controlled repository samples.
 
 Validated properties include:
 
@@ -16,6 +16,20 @@ Validated properties include:
 - Evidence group to leaf finding resolution.
 - Fail-loud behavior for invalid profiles and broken evidence references.
 - Decision-first Markdown references resolving into JSON evidence.
+- Integrity off, warn, and enforce clean paths.
+- Deterministic integrity chain heads across identical evidence.
+- Payload tamper detection.
+- Event hash and chain-head mismatch detection.
+- Missing event detection.
+- Duplicate event detection.
+- Unexpected event detection.
+- Out-of-order event detection.
+- Expected event-count tamper detection.
+- Strict mode/status state validation.
+- Warn-mode formal output preservation.
+- Enforce-mode formal output rejection.
+- Integrity diagnostic artifact generation.
+- Explicit exclusion of actual runtime execution proof.
 
 ## External signal
 
@@ -41,5 +55,5 @@ It is not yet market validation, product validation, or production validation.
 - Real lookup/join workflows.
 - Real AI classification pipelines.
 - Adversarial malformed profiles.
-- Integrity sequence gate.
 - Performance and memory profiling at larger row counts.
+- Actual runtime append-only event recording.

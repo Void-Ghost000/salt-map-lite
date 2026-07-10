@@ -267,3 +267,34 @@ The Markdown report starts with what to inspect first.
 The JSON report retains the complete evidence tree and machine-readable metadata.
 
 See `docs/v0.2_scope.md` for the exact capability and claim boundary.
+
+## Optional Integrity Gate
+
+SALT-MAP Lite v0.2 supports three integrity modes:
+
+- `off`: no integrity manifest.
+- `warn`: retain formal reports and emit diagnostics if integrity fails.
+- `enforce`: reject formal reports and emit diagnostics if integrity fails.
+
+Run with warn mode:
+
+```powershell
+.\scripts\run_user_csv.ps1 `
+    -InputPath .\sample_data\bad_employee_lookup.csv `
+    -IntegrityMode warn
+```
+
+Run with enforce mode and an explicit profile:
+
+```powershell
+.\scripts\run_user_csv.ps1 `
+    -InputPath .\sample_data\bad_employee_lookup.csv `
+    -ProfilePath .\profiles\lookup_join.json `
+    -IntegrityMode enforce
+```
+
+The integrity chain verifies the declared generated manifest and hash-chain consistency.
+
+It does not prove the actual runtime execution path, semantic correctness, or causality.
+
+See `docs/integrity_gate.md` for the exact mode and claim contract.

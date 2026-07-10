@@ -1,9 +1,11 @@
 param(
     [string]$InputPath = ".\input",
-    [string]$ProfilePath = ""
+    [string]$ProfilePath = "",
+    [string]$IntegrityMode = ""
 )
 
 $ErrorActionPreference = "Stop"
+$warningCount = 0
 
 Write-Host ""
 Write-Host "SALT-MAP Lite v0.2 BYO CSV Runner" -ForegroundColor Cyan
@@ -39,11 +41,32 @@ if (![string]::IsNullOrWhiteSpace($ProfilePath)) {
     }
 
     $resolvedProfilePath = (Resolve-Path $ProfilePath).Path
-
     Write-Host "[PROFILE] $resolvedProfilePath" -ForegroundColor Cyan
 }
 else {
     Write-Host "[PROFILE] profiles/default.json" -ForegroundColor Cyan
+}
+
+$resolvedIntegrityMode = $null
+
+if (![string]::IsNullOrWhiteSpace($IntegrityMode)) {
+    $candidateIntegrityMode = $IntegrityMode.Trim().ToLowerInvariant()
+
+    $validIntegrityModes = @(
+        "off",
+        "warn",
+        "enforce"
+    )
+
+    if ($validIntegrityModes -notcontains $candidateIntegrityMode) {
+        throw "Invalid integrity mode: $IntegrityMode. Expected off, warn, or enforce."
+    }
+
+    $resolvedIntegrityMode = $candidateIntegrityMode
+    Write-Host "[INTEGRITY] $resolvedIntegrityMode" -ForegroundColor Cyan
+}
+else {
+    Write-Host "[INTEGRITY] active profile setting" -ForegroundColor Cyan
 }
 
 $csvFiles = @()
@@ -109,26 +132,88 @@ foreach ($file in $csvFiles) {
         )
     }
 
+    if ($null -ne $resolvedIntegrityMode) {
+        $pythonArgs += @(
+            "--integrity-mode",
+            $resolvedIntegrityMode
+        )
+    }
+
     & $pythonCmd @pythonArgs
+    $analysisExitCode = $LASTEXITCODE
 
-    if ($LASTEXITCODE -ne 0) {
-        throw "Analysis failed: $($file.FullName)"
+    $mdDirectory = Split-Path -Parent $mdOut
+    $jsonDirectory = Split-Path -Parent $jsonOut
+
+    $mdStem = [System.IO.Path]::GetFileNameWithoutExtension($mdOut)
+    $jsonStem = [System.IO.Path]::GetFileNameWithoutExtension($jsonOut)
+
+    $diagnosticMd = Join-Path $mdDirectory "$mdStem.integrity.md"
+    $diagnosticJson = Join-Path $jsonDirectory "$jsonStem.integrity.json"
+
+    if ($analysisExitCode -eq 0) {
+        if (!(Test-Path $mdOut -PathType Leaf)) {
+            throw "Markdown report was not generated: $mdOut"
+        }
+
+        if (!(Test-Path $jsonOut -PathType Leaf)) {
+            throw "JSON report was not generated: $jsonOut"
+        }
+
+        Write-Host "[OK Markdown] $mdOut" -ForegroundColor Green
+        Write-Host "[OK JSON]     $jsonOut" -ForegroundColor Green
     }
+    elseif ($analysisExitCode -eq 1) {
+        if (!(Test-Path $mdOut -PathType Leaf)) {
+            throw "Warn-mode formal Markdown report was not generated: $mdOut"
+        }
 
-    if (!(Test-Path $mdOut -PathType Leaf)) {
-        throw "Markdown report was not generated: $mdOut"
+        if (!(Test-Path $jsonOut -PathType Leaf)) {
+            throw "Warn-mode formal JSON report was not generated: $jsonOut"
+        }
+
+        if (!(Test-Path $diagnosticMd -PathType Leaf)) {
+            throw "Integrity diagnostic Markdown was not generated: $diagnosticMd"
+        }
+
+        if (!(Test-Path $diagnosticJson -PathType Leaf)) {
+            throw "Integrity diagnostic JSON was not generated: $diagnosticJson"
+        }
+
+        $warningCount += 1
+
+        Write-Warning "Integrity warning for: $($file.FullName)"
+        Write-Host "[WARN Markdown] $mdOut" -ForegroundColor Yellow
+        Write-Host "[WARN JSON]     $jsonOut" -ForegroundColor Yellow
+        Write-Host "[DIAG Markdown] $diagnosticMd" -ForegroundColor Yellow
+        Write-Host "[DIAG JSON]     $diagnosticJson" -ForegroundColor Yellow
     }
+    elseif ($analysisExitCode -eq 2) {
+        if (!(Test-Path $diagnosticMd -PathType Leaf)) {
+            throw "Enforce-mode diagnostic Markdown was not generated: $diagnosticMd"
+        }
 
-    if (!(Test-Path $jsonOut -PathType Leaf)) {
-        throw "JSON report was not generated: $jsonOut"
+        if (!(Test-Path $diagnosticJson -PathType Leaf)) {
+            throw "Enforce-mode diagnostic JSON was not generated: $diagnosticJson"
+        }
+
+        throw "Integrity enforce mode rejected formal outputs for: $($file.FullName)"
     }
-
-    Write-Host "[OK Markdown] $mdOut" -ForegroundColor Green
-    Write-Host "[OK JSON]     $jsonOut" -ForegroundColor Green
+    else {
+        throw "Unexpected analysis exit code $analysisExitCode for: $($file.FullName)"
+    }
 }
 
 Write-Host ""
-Write-Host "SALT-MAP Lite v0.2 BYO CSV Demo PASS" -ForegroundColor Green
+
+if ($warningCount -gt 0) {
+    Write-Host "SALT-MAP Lite v0.2 BYO CSV Demo PASS WITH WARNINGS" -ForegroundColor Yellow
+    Write-Host "Integrity warnings: $warningCount" -ForegroundColor Yellow
+}
+else {
+    Write-Host "SALT-MAP Lite v0.2 BYO CSV Demo PASS" -ForegroundColor Green
+}
+
 Write-Host ""
 Write-Host "Reports generated in:"
 Write-Host "  outputs\"

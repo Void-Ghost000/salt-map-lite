@@ -174,7 +174,67 @@ def test_powershell_runner_exposes_v02_profile_contract():
 
     assert "[string]$InputPath" in script
     assert "[string]$ProfilePath" in script
+    assert "[string]$IntegrityMode" in script
     assert "salt_map_lite_v02.py" in script
     assert "--profile" in script
+    assert "--integrity-mode" in script
+    assert "$analysisExitCode -eq 1" in script
+    assert "$analysisExitCode -eq 2" in script
+    assert ".integrity.md" in script
+    assert ".integrity.json" in script
+    assert "PASS WITH WARNINGS" in script
     assert "_v02_report.md" in script
     assert "_v02_report.json" in script
+
+def test_v02_release_docs_preserve_integrity_claim_boundary():
+    readme = (
+        ROOT / "README.md"
+    ).read_text(
+        encoding="utf-8-sig"
+    )
+
+    scope = (
+        ROOT / "docs" / "v0.2_scope.md"
+    ).read_text(
+        encoding="utf-8-sig"
+    )
+
+    integrity_doc = (
+        ROOT / "docs" / "integrity_gate.md"
+    ).read_text(
+        encoding="utf-8-sig"
+    )
+
+    testing_doc = (
+        ROOT / "docs" / "testing_feedback.md"
+    ).read_text(
+        encoding="utf-8-sig"
+    )
+
+    assert "## Optional Integrity Gate" in readme
+    assert "-IntegrityMode warn" in readme
+    assert "-IntegrityMode enforce" in readme
+
+    assert (
+        "It does not prove the actual runtime execution path."
+        in scope
+    )
+
+    assert (
+        "Actual runtime append-only event recording"
+        in scope
+    )
+
+    assert "### warn" in integrity_doc
+    assert "### enforce" in integrity_doc
+
+    assert (
+        "It does not record or prove the actual runtime execution path."
+        in integrity_doc
+    )
+
+    assert (
+        "Explicit exclusion of actual runtime execution proof."
+        in testing_doc
+    )
+

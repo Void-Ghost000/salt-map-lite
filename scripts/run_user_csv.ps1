@@ -1,33 +1,61 @@
 param(
-    [string]$InputPath = ".\input"
+    [string]$InputPath = ".\input",
+    [string]$ProfilePath = ""
 )
 
 $ErrorActionPreference = "Stop"
 
 Write-Host ""
-Write-Host "SALT-MAP Lite v0.1a BYO CSV Drop-in Runner" -ForegroundColor Cyan
-Write-Host "==========================================="
+Write-Host "SALT-MAP Lite v0.2 BYO CSV Runner" -ForegroundColor Cyan
+Write-Host "================================="
 Write-Host ""
 
-if (!(Test-Path ".\salt_map_lite_tree.py")) {
-    throw "salt_map_lite_tree.py not found. Please run this from the project root."
+if (!(Test-Path ".\salt_map_lite_v02.py" -PathType Leaf)) {
+    throw "salt_map_lite_v02.py not found. Run this script from the project root."
 }
-
-New-Item -ItemType Directory -Force -Path ".\outputs" | Out-Null
 
 $pythonCmd = "python"
 
-if (Test-Path ".\.venv\Scripts\python.exe") {
+if (Test-Path ".\.venv\Scripts\python.exe" -PathType Leaf) {
     $pythonCmd = ".\.venv\Scripts\python.exe"
 }
 
 Write-Host "[PYTHON] $pythonCmd" -ForegroundColor Cyan
 & $pythonCmd --version
 
+if ($LASTEXITCODE -ne 0) {
+    throw "Python could not be started."
+}
+
+$resolvedProfilePath = $null
+
+if (![string]::IsNullOrWhiteSpace($ProfilePath)) {
+    if (!(Test-Path $ProfilePath -PathType Leaf)) {
+        throw "Profile file does not exist: $ProfilePath"
+    }
+
+    if ([System.IO.Path]::GetExtension($ProfilePath).ToLowerInvariant() -ne ".json") {
+        throw "Profile file must be JSON: $ProfilePath"
+    }
+
+    $resolvedProfilePath = (Resolve-Path $ProfilePath).Path
+
+    Write-Host "[PROFILE] $resolvedProfilePath" -ForegroundColor Cyan
+}
+else {
+    Write-Host "[PROFILE] profiles/default.json" -ForegroundColor Cyan
+}
+
 $csvFiles = @()
 
 if (Test-Path $InputPath -PathType Container) {
-    $csvFiles = Get-ChildItem -Path $InputPath -Filter "*.csv" -File
+    $csvFiles = @(
+        Get-ChildItem `
+            -Path $InputPath `
+            -Filter "*.csv" `
+            -File |
+        Sort-Object Name
+    )
 }
 elseif (Test-Path $InputPath -PathType Leaf) {
     $file = Get-Item $InputPath
@@ -43,8 +71,14 @@ else {
 }
 
 if ($csvFiles.Count -eq 0) {
-    throw "No CSV files found. Put your .csv files into .\input or pass a CSV path."
+    throw "No CSV files found. Put CSV files in .\input or pass -InputPath."
 }
+
+New-Item `
+    -ItemType Directory `
+    -Force `
+    -Path ".\outputs" |
+    Out-Null
 
 Write-Host ""
 Write-Host "[FOUND] $($csvFiles.Count) CSV file(s)" -ForegroundColor Green
@@ -53,24 +87,40 @@ foreach ($file in $csvFiles) {
     $baseName = [System.IO.Path]::GetFileNameWithoutExtension($file.Name)
     $safeName = $baseName -replace '[^A-Za-z0-9._-]+', '_'
 
-    $mdOut = ".\outputs\$($safeName)_tree_report.md"
-    $jsonOut = ".\outputs\$($safeName)_tree_report.json"
+    $mdOut = ".\outputs\$($safeName)_v02_report.md"
+    $jsonOut = ".\outputs\$($safeName)_v02_report.json"
 
     Write-Host ""
     Write-Host "[RUN] $($file.FullName)" -ForegroundColor Cyan
 
-    & $pythonCmd .\salt_map_lite_tree.py $file.FullName --out $mdOut --json-out $jsonOut
+    $pythonArgs = @(
+        ".\salt_map_lite_v02.py",
+        $file.FullName,
+        "--out",
+        $mdOut,
+        "--json-out",
+        $jsonOut
+    )
+
+    if ($null -ne $resolvedProfilePath) {
+        $pythonArgs += @(
+            "--profile",
+            $resolvedProfilePath
+        )
+    }
+
+    & $pythonCmd @pythonArgs
 
     if ($LASTEXITCODE -ne 0) {
         throw "Analysis failed: $($file.FullName)"
     }
 
-    if (!(Test-Path $mdOut)) {
-        throw "Markdown report not generated: $mdOut"
+    if (!(Test-Path $mdOut -PathType Leaf)) {
+        throw "Markdown report was not generated: $mdOut"
     }
 
-    if (!(Test-Path $jsonOut)) {
-        throw "JSON report not generated: $jsonOut"
+    if (!(Test-Path $jsonOut -PathType Leaf)) {
+        throw "JSON report was not generated: $jsonOut"
     }
 
     Write-Host "[OK Markdown] $mdOut" -ForegroundColor Green
@@ -78,7 +128,7 @@ foreach ($file in $csvFiles) {
 }
 
 Write-Host ""
-Write-Host "SALT-MAP Lite v0.1a BYO CSV Drop-in Demo PASS" -ForegroundColor Green
+Write-Host "SALT-MAP Lite v0.2 BYO CSV Demo PASS" -ForegroundColor Green
 Write-Host ""
 Write-Host "Reports generated in:"
 Write-Host "  outputs\"

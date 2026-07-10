@@ -212,3 +212,58 @@ It is not HSRAG core.
 ## License
 
 Apache-2.0
+
+## SALT-MAP Lite v0.2 Quick Try
+
+### 60-second local run
+
+Put one or more CSV files in:
+
+```text
+input/
+```
+
+Then run:
+
+```powershell
+.\scripts\run_user_csv.ps1
+```
+
+Reports are written to:
+
+```text
+outputs/
+```
+
+Open them with:
+
+```powershell
+code .\outputs
+```
+
+### Run one specific CSV
+
+```powershell
+.\scripts\run_user_csv.ps1 `
+    -InputPath .\sample_data\bad_employee_lookup.csv
+```
+
+### Optional semantic profile
+
+```powershell
+.\scripts\run_user_csv.ps1 `
+    -InputPath .\sample_data\bad_employee_lookup.csv `
+    -ProfilePath .\profiles\lookup_join.json
+```
+
+Available built-in profiles:
+
+- `profiles/default.json`
+- `profiles/lookup_join.json`
+- `profiles/ordered_ai_classification.json`
+
+The Markdown report starts with what to inspect first.
+
+The JSON report retains the complete evidence tree and machine-readable metadata.
+
+See `docs/v0.2_scope.md` for the exact capability and claim boundary.

@@ -13,30 +13,46 @@ Local-first CSV consistency triage before lookup, join, reporting, or AI ingesti
 
 ## Quick Try With Your Own CSV
 
-You can test SALT-MAP Lite with your own CSV files locally.
+SALT-MAP Lite v0.2 runs locally. Your CSV is not uploaded to a cloud service.
 
-1. Put one or more `.csv` files into:
+### Windows PowerShell
 
-       input/
+```powershell
+git clone https://github.com/Void-Ghost000/salt-map-lite.git
+cd .\salt-map-lite
 
-2. Run:
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 
-       .\scripts\run_user_csv.ps1
+python -m pip install -r requirements.txt
 
-3. Reports will be generated into:
+.\scripts\run_user_csv.ps1 `
+    -InputPath .\sample_data\bad_employee_lookup.csv `
+    -IntegrityMode warn
+```
 
-       outputs/
+To analyze your own CSV:
+
+```powershell
+.\scripts\run_user_csv.ps1 `
+    -InputPath "C:\path\to\your_file.csv" `
+    -IntegrityMode warn
+```
+
+Reports are generated in:
+
+```text
+outputs/
+```
 
 Each CSV produces:
 
-- `<name>_tree_report.md` for human review
-- `<name>_tree_report.json` for machines, AI tools, or data pipelines
-
-This workflow runs locally. No cloud upload is performed.
+- `<name>_v02_report.md` for human review
+- `<name>_v02_report.json` for machines, AI tools, or data pipelines
 
 ## Status
 
-Current version: v0.1a
+Current version: `v0.2.0-alpha.1`
 
 Engineering status:
 
@@ -44,6 +60,12 @@ Engineering status:
 - v0.1 root-cause tree report: PASS
 - v0.1a structural polish: PASS
 - v0.1a BYO CSV drop-in demo: PASS
+- v0.2 semantic profile and hashing foundation: PASS
+- v0.2 profile-aware evidence reports: PASS
+- v0.2 stable finding and group IDs: PASS
+- v0.2 deterministic integrity gate: STRICT PASS
+- v0.2 PowerShell runner and release documentation: PASS
+- v0.2 controlled local test suite: 40 passed
 
 ## What problem does it target?
 
@@ -80,34 +102,79 @@ This generates sample reports in:
 
 Put one or more `.csv` files into:
 
-    input/
+```text
+input/
+```
 
 Then run:
 
-    .\scripts\run_user_csv.ps1
+```powershell
+.\scripts\run_user_csv.ps1 `
+    -IntegrityMode warn
+```
 
-Reports will be generated into:
+Run one specific file:
 
-    outputs/
+```powershell
+.\scripts\run_user_csv.ps1 `
+    -InputPath .\input\your_file.csv `
+    -IntegrityMode warn
+```
 
-Each CSV produces:
+Run with an explicit semantic profile:
 
-- `<name>_tree_report.md`
-- `<name>_tree_report.json`
+```powershell
+.\scripts\run_user_csv.ps1 `
+    -InputPath .\input\your_file.csv `
+    -ProfilePath .\profiles\lookup_join.json `
+    -IntegrityMode enforce
+```
 
-You can also run one file directly:
+Integrity modes:
 
-    .\scripts\run_user_csv.ps1 .\input\your_file.csv
+- `off`: no integrity manifest
+- `warn`: retain formal reports and emit diagnostics on integrity failure
+- `enforce`: reject formal reports and emit diagnostics on integrity failure
 
 ## Manual usage
 
-Flat v0.0 report:
+v0.2 profile-aware evidence report:
 
-    python .\salt_map_lite.py .\sample_data\bad_employee_lookup.csv --out .\reports\bad_employee_lookup_report.md
+```powershell
+python .\salt_map_lite_v02.py `
+    .\sample_data\bad_employee_lookup.csv `
+    --profile .\profiles\lookup_join.json `
+    --integrity-mode warn `
+    --out .\reports\v02_report.md `
+    --json-out .\reports\v02_report.json
+```
 
-Root-cause tree v0.1a report:
+Cross-platform shell example:
 
-    python .\salt_map_lite_tree.py .\sample_data\bad_employee_lookup.csv --out .\reports\bad_employee_lookup_tree_report.md --json-out .\reports\bad_employee_lookup_tree_report.json
+```bash
+python salt_map_lite_v02.py \
+  ./your_file.csv \
+  --integrity-mode warn \
+  --out ./outputs/report.md \
+  --json-out ./outputs/report.json
+```
+
+Legacy v0.1a root-cause tree report:
+
+```powershell
+python .\salt_map_lite_tree.py `
+    .\sample_data\bad_employee_lookup.csv `
+    --out .\reports\bad_employee_lookup_tree_report.md `
+    --json-out .\reports\bad_employee_lookup_tree_report.json
+```
+
+Legacy v0.0 flat report:
+
+```powershell
+python .\salt_map_lite.py `
+    .\sample_data\bad_employee_lookup.csv `
+    --out .\reports\bad_employee_lookup_report.md
+```
 
 ## Report types
 
@@ -167,17 +234,21 @@ It is a triage map, not final proof.
 
 ## What it does not do yet
 
-SALT-MAP Lite v0.1a does not support:
+SALT-MAP Lite v0.2 does not currently provide:
 
 - XLSX workbook parsing
 - Excel formula recalculation
-- formula dependency graph analysis
-- before/after diff attribution
-- original user action attribution
-- automatic repair
-- cloud upload
+- Formula dependency graph analysis
+- Before/after action attribution
+- Automatic repair
 - Excel add-in workflow
-- full SALT replay or counterfactual ablation
+- Cloud-hosted processing
+- Full SALT replay or counterfactual ablation
+- Actual runtime append-only event recording
+
+The integrity gate verifies the declared generated manifest and hash-chain consistency.
+
+It does not prove the actual runtime execution path, semantic correctness, original user intent, or causality.
 
 ## Privacy
 
@@ -212,61 +283,6 @@ It is not HSRAG core.
 ## License
 
 Apache-2.0
-
-## SALT-MAP Lite v0.2 Quick Try
-
-### 60-second local run
-
-Put one or more CSV files in:
-
-```text
-input/
-```
-
-Then run:
-
-```powershell
-.\scripts\run_user_csv.ps1
-```
-
-Reports are written to:
-
-```text
-outputs/
-```
-
-Open them with:
-
-```powershell
-code .\outputs
-```
-
-### Run one specific CSV
-
-```powershell
-.\scripts\run_user_csv.ps1 `
-    -InputPath .\sample_data\bad_employee_lookup.csv
-```
-
-### Optional semantic profile
-
-```powershell
-.\scripts\run_user_csv.ps1 `
-    -InputPath .\sample_data\bad_employee_lookup.csv `
-    -ProfilePath .\profiles\lookup_join.json
-```
-
-Available built-in profiles:
-
-- `profiles/default.json`
-- `profiles/lookup_join.json`
-- `profiles/ordered_ai_classification.json`
-
-The Markdown report starts with what to inspect first.
-
-The JSON report retains the complete evidence tree and machine-readable metadata.
-
-See `docs/v0.2_scope.md` for the exact capability and claim boundary.
 
 ## Optional Integrity Gate
 
